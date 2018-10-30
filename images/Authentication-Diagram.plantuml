@@ -1,0 +1,55 @@
+@startuml
+archimate #business "User" as user <<business-actor>>
+archimate #application "API Client" as apiClient <<application-component>>
+archimate #application "Zowe Desktop UI" as zoweUi <<application-component>>
+archimate #technology "zLUX Server" as zLUX <<service>>
+archimate #technology "Atlas" as atlas <<service>>
+archimate #orange "Current z/OSMF " as zOSMF <<service>>
+archimate #orange "z/OS SAF " as SAF <<service>>
+archimate #lightgrey "Dummy implementation" as dummy <<service>>
+archimate #application "API Service" as apiService <<application-service>>
+
+node "API Mediation Layer" as apiml {
+    archimate #technology "Gateway Service" as GW <<service>>
+    archimate #technology "Discovery Service" as DS <<service>>
+    archimate #technology "API Catalog" as AC <<service>>
+
+    node "Security REST API\n/auth" as sApi {
+        interface "/login" as login
+        interface "/query" as query
+        interface "/check" as check
+    }
+
+    interface register
+}
+
+
+login --> zOSMF: gets LTPA token via /info
+check --> SAF: z/OS Java call
+sApi --> dummy: Mock implementation
+sApi -- GW: implemented in API Gateway
+
+apiClient --> GW: accesses API service\n via GW
+zoweUi --> GW: accesses zLUX server\n via GW
+AC --> register
+GW --> register
+GW --> apiService: routes
+GW --> AC: routes 
+GW --> zLUX: routes 
+GW --> atlas: routes 
+GW -left-> zOSMF: routes
+apiService --> register
+zLUX --> register
+atlas --> register
+register --> DS
+user --> apiClient: user services via API clients
+user --> zoweUi: uses Zowe Desktop
+
+apiService --> query
+zLUX --> query
+atlas --> query
+AC --> query
+zoweUi -> login
+apiClient -> login
+
+@enduml
