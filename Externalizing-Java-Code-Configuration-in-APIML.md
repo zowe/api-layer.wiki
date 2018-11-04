@@ -24,17 +24,24 @@ Let's assume that we would like to externalize `server.port` of `gateway-service
 
 This property already exists and is used by the web server in Spring Boot application. The simplest way is to set it by the `-D` option.
 
-#### Zowe 
+1. Update `application.yml` of your service to define the default value
+   - The default value should be a good value that works on localhost and can work in the real installation
+   - If there is not good default, then do not put it to `application.yml` and rather put the good value for localhost to `config/local/*.yml`
 
-1. Open [api-mediation-start-gateway-template.sh](https://github.com/gizafoundation/api-layer/blob/master/zowe-install/src/main/resources/scripts/api-mediation-start-gateway-template.sh)
+2. Use the value in Java code
+   - See methods for using configuration properties in Spring in following section
 
-2. Add `-Dapiml.service.port=**GATEWAY_PORT**` to the list of Java arguments
+3. Open [api-mediation-start-gateway-template.sh](https://github.com/gizafoundation/api-layer/blob/master/zowe-install/src/main/resources/scripts/api-mediation-start-gateway-template.sh)
 
-3. Update https://github.com/zowe/zowe-install-packaging/blob/master/install/zowe-install.yaml
+4. Add `-Dapiml.service.port=**GATEWAY_PORT**` to the list of Java arguments
 
-4. Update the parser https://github.com/zowe/zowe-install-packaging/blob/master/scripts/zowe-parse-yaml.sh 
-   
-5. Update https://github.com/zowe/zowe-install-packaging/blob/master/scripts/zowe-api-mediation-configure.sh
+5. Update `zowe-install-packaging`:
+
+    1. Update https://github.com/zowe/zowe-install-packaging/blob/master/install/zowe-install.yaml
+
+    2. Update the parser https://github.com/zowe/zowe-install-packaging/blob/master/scripts/zowe-parse-yaml.sh 
+    
+    3. Update https://github.com/zowe/zowe-install-packaging/blob/master/scripts/zowe-api-mediation-configure.sh
 
 
 ### Guidelines
@@ -45,12 +52,39 @@ This property already exists and is used by the web server in Spring Boot applic
 
 - Properties that are used on multiple places and are expected to be set by users can be wrapped into a single `apiml.` property
 
-- The settings that are added by the APIML are defined by:
+- The properties that are added by the APIML are defined by:
    - The prefix of the property is `apiml.`
    - The properties that are common to all APIML internal services are prefixed with  `apiml.service.`
    - The properties that are specific to one APIML service should be prefixed with `apiml.{service-name}.` where `{service-name}` is for example `gateway`, `discovery`... It should be same as the service ID of the service
    - A property in `application.yml` with a default (if there is a good default, otherwise it is not defined in `application.yml`)
-   - If they need to be externalized then by `-apiml.service.port=**variable**` the start template
+   - If they need to be externalized then by `-apiml.service.port=**variable**` the service startup template in `zowe-install` folder
+
+- The configuration properties can be used in Spring in two ways:
+   1. Using a `@Value` annotation:
+
+        ```java
+        @Value("${server.ssl.trustStore:#{null}}")
+        private String trustStore;
+        ```
+      
+      - This approach is useful when you need to use properties on one place
+      - This is recommended for non-APIML properties
+
+   2. Using a data class annotated by `@ConfigurationProperties` annotation:
+
+        ```java
+        @Data
+        @ConfigurationProperties(prefix = "apiml.security")
+        public class SecurityConfigurationProperties {
+            private String loginPath = "/auth/login/**";
+            private String anotherProperty;
+            ...
+        }
+        ```
+
+      - This approach is useful for new APIML properties that are used together and more than once
+      - These classes should be defined in the service that is using them
+      - It is better to create smaller classes than one big one for many unrelated properties
 
 
 ### Example for API gateway
@@ -69,7 +103,8 @@ apiml:
         ...
     gateway:
         # The `apiml.gateway` node contains gateway-service only configuration
-        timeoutMillis: 30000  # Userid that Eureka server will use to check authentication of its clients (other services)
+        timeoutMillis: 30000  
+        ...
 
 spring:
     application:
