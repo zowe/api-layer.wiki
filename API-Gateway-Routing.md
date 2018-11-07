@@ -156,6 +156,7 @@ URLs:
 - `https://{gatewayHost}:{port}/api/v1-prod@ca31/sysview/jes/jobs/JOB12345`
 - `https://{gatewayHost}:{port}/api/v1@ca31/sysview/jes/jobs/JOB12345` (assuming the the `prod` is default group) 
 - `https://{gatewayHost}:{port}/api/v1-prod/sysview/jes/jobs/JOB12345?system=ca31`
+- `https://{gatewayHost}:{port}/api/v1/apiId/...` (assuming default group and location)
 
 
 **Usage:**
