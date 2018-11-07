@@ -60,7 +60,7 @@ The implementation of this temporary service will not be a standalone service bu
   
     - Full URL format:
 
-            POST https://{gatewayHost}:{port}/api/v1/auth/login
+            POST https://{gatewayHost}:{port}/api/v1/gateway/auth/login
 
     - The login request requires a Basic Authorization header, which provides the credentials of the user logging in:
 
@@ -97,7 +97,7 @@ The implementation of this temporary service will not be a standalone service bu
   
   - Full URL:
         
-        GET https://gatewayHost:port/api/v1/auth/query
+        GET https://{gatewayHost}:{port}/api/v1/gateway/auth/query
 
   - Headers:
    
