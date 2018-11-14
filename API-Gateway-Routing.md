@@ -18,10 +18,10 @@ without any need to other information (e.g. HTTP headers).
 **PROPOSED CHANGE:**
 `https://{gatewayHost}:{port}/{serviceId}/api/v{majorVersion}/{resource}`
 
-Example for z/OSMF:
+Example for z/OSMF (without version):
 
 - z/OSMF direct URL: `https://ca32.ca.com:1443/zosmf/restjobs/1.0/...`
-- Gateway URL: `https://ca3x.ca.com:10010/api/v1/zosmfca32/restjobs/1.0/...`
+- Gateway URL: `https://ca3x.ca.com:10010/api/zosmfca32/restjobs/1.0/...`
 - **PROPOSED CHANGE:** Gateway URL: `https://ca3x.ca.com:10010/zosmfca32/api/restjobs/1.0/...`
 
 Basic routing is based on the service ID that is used to identify the
