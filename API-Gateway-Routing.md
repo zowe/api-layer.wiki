@@ -15,10 +15,14 @@ without any need to other information (e.g. HTTP headers).
 
 `https://{gatewayHost}:{port}/api/v{majorVersion}/{serviceId}/{resource}`
 
+**PROPOSED CHANGE:**
+`https://{gatewayHost}:{port}/{serviceId}/api/v{majorVersion}/{resource}`
+
 Example for z/OSMF:
 
 - z/OSMF direct URL: `https://ca32.ca.com:1443/zosmf/restjobs/1.0/...`
 - Gateway URL: `https://ca3x.ca.com:10010/api/v1/zosmfca32/restjobs/1.0/...`
+- **PROPOSED CHANGE:** Gateway URL: `https://ca3x.ca.com:10010/zosmfca32/api/restjobs/1.0/...`
 
 Basic routing is based on the service ID that is used to identify the
 service. The specific instance is selected by the API gateway. The
@@ -86,11 +90,11 @@ _resourcePath_ at the service host.
 ## Basic Routing (only service ID-based)
 
 Same as the previous but the version part of the URL is not used. This is useful for services that handle
-their versioning themselves with different granularity.
+their versioning themselves with different granularity. Example of this is z/OSMF.
 
 ## PROPOSAL - Bare Zuul Service Routing
 
-**(works in Zuul by default)**
+**(works in Zuul by default but we should disable it)**
 
 `https://{gatewayHost}:{port}/{serviceId}/{resource}`
 
