@@ -125,7 +125,7 @@ Authentication
 Truststores and Keystores
 -------------------------
 
-A Java KeyStore (JKS) is a repository of security certificates - either authorization certificates or public key certificates - plus corresponding private keys, used in TLS encryption.
+A key store is a repository of security certificates - either authorization certificates or public key certificates - plus corresponding private keys, used in TLS encryption. In Zowe, we use the PKCS12 key stores.
 
 The APIML local CA:
 
@@ -162,6 +162,9 @@ Client Certificate
 A client certificate is a certificate that is used for validation of the HTTPS client.
 
 The client certificate of a Eureka client can be the same certificate as the server certificate of the services which the Eureka client.
+
+The requirement is that the certificate usage is set in a way what allows its usage as a client certificate:
+https://github.com/zowe/api-layer/blob/6dc29fff79025dc7bd4b5f304e6f3f77f7b4a4a6/scripts/apiml_cm.sh#L73
 
 
 Use cases
