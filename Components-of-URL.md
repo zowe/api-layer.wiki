@@ -1,14 +1,20 @@
 ### Base URL
  
-REST APIs have a _base URL_ to which the endpoint paths are appended. The base URL is defined by _scheme_, _host_, and _basePath_.
+REST APIs have a _base URL_ to which the endpoint paths are appended. The base URL is defined by _scheme_, _host_, and _basePath_. 
 
-The base URL is a URL prefix that is different for different instances of the service or when the service is accessed via the API gateway.
+The base URL is an absolute URL prefix that is different for different instances of the service or when the service is accessed via the API gateway.
 
-The endpoint paths are relative path that follow the documentation of the REST API.
+The endpoint paths are relative paths that follow the documentation of the REST API.
+
+`scheme` is the transfer protocols used by the API. APIML supports the `http`, `https`, and WebSocket schemes – `ws` and `wss`.
+
+`host` is the domain name or IP address (IPv4) of the host that serves the API. It may include the port number if different from the scheme’s default port (80 for HTTP and 443 for HTTPS). Note that this must be the host only, without a scheme or sub-paths.
+
+`basePath` is the URL prefix for all API paths, relative to the host root. It must start with a leading slash `/`. If basePath is not specified, it defaults to /, that is, all endpoint paths start at the host root.
 
 #### Examples
 
-##### URL to a service without API gateway
+##### URL to a service endpoint without API gateway
 ```
 http://ca11.ca.com:19876/fileMasterPlus/api/v1/mvs/dataSets/test/ping
 \_____/\_______________/\____________________/\_____________________/
@@ -17,18 +23,41 @@ scheme       host             basePath             endpointPath
                  baseUrl
 ```
 
-##### URL to a service via API gateway
+##### URL with empty basePath
+
+```
+https://ca32.ca.com:1443/zosmf/info
+\_____/\_______________/\_________/
+scheme       host        endpointPath
+\______________________/
+        baseUrl
+```
+
+##### URL to a service endpoint via API gateway
 
 ```
 https://ca3x.ca.com:10310/api/v1/cafilemasterplus/mvs/dataSets/test/ping
 \______/\_______________/\______________________/\_____________________/
-scheme       host             basePath             endpointPath
+scheme       host             basePath                  endpointPath
                           \_/ \/\______________/
                            t  v    serviceId 
 
 \_______________________________________________/
                  baseUrl
 
+```
+
+##### URL to a service endpoint via API gateway without version
+
+```
+https://ca3x.ca.com:10310/api/zosmfca32/zosmf/info
+\_____/\________________/\____________/\_________/
+scheme        host          basePath    endpointPath
+                          \_/\________/
+                           t  serviceId 
+
+\______________________/
+        baseUrl
 ```
 
 ### Resources
