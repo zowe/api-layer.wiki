@@ -10,9 +10,9 @@ The endpoint paths are relative paths that follow the documentation of the REST 
 
 `host` is the domain name or IP address (IPv4) of the host that serves the API. It may include the port number if different from the scheme’s default port (80 for HTTP and 443 for HTTPS). Note that this must be the host only, without a scheme or sub-paths.
 
-`basePath` is the URL prefix for all API paths, relative to the host root. It must start with a leading slash `/`. If basePath is not specified, it defaults to /, that is, all endpoint paths start at the host root.
+`basePath` is the URL prefix for all API paths, relative to the host root. It must start with a leading slash `/`. If basePath is not specified then all endpoint paths start at the host root.
 
-When a service is accessed without the API gateway then the format the basePath depends on the service. It can be empty (`/`) or have several parts (e.g. `/fileMasterPlus/api/v1`).
+When a service is accessed without the API gateway then the format the basePath depends on the service. It can be empty or have several parts (e.g. `/fileMasterPlus/api/v1`).
 
 When a service is accessed via the API gateway then the format of the URL is standardized:
 
