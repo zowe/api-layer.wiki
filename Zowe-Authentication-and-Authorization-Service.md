@@ -6,7 +6,8 @@
 2. [More details](#more-details)
 3. [REST API Specification](#rest-api-specification)
 4. [JWT Token Format](#jwt-token-format)
-5. [Login Flow](#login-flow)
+5. [Authentication to regular endpoints](#authentication-to-regular-endpoints)
+6. [Login Flow](#login-flow)
 
 <!-- /TOC -->
 
@@ -152,7 +153,6 @@ Regular endpoints support following authentication methods:
 
 1. Basic authentication
 2. Authentication with `apimlAuthenticationToken` cookie
-
 
 ## Login Flow
 
