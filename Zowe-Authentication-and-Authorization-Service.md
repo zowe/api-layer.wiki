@@ -153,6 +153,7 @@ Regular endpoints support following authentication methods:
 
 1. Basic authentication
 2. Authentication with `apimlAuthenticationToken` cookie
+3. `Authorization: Beader <token>` header
 
 ## Login Flow
 
