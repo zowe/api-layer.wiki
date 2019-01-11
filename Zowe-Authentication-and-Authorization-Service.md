@@ -12,16 +12,16 @@
 
 ## Solution proposal
 
-The proposal is to implement a temporary solution for Zowe authentication that can be easily replaced by a future security service in z/OSMF. This solution will include support for SSO in a meaning that there will be just a single login to Zowe services and initial support for multi-factor authentication (MFA).
+The proposal is to implement a temporary solution for Zowe authentication that can be easily replaced by a future security service in z/OSMF. This solution will include support for SSO in meaning that there will be just a single login to Zowe services and initial support for multi-factor authentication (MFA).
 
 An important requirement is that it needs to be used for SSO for Zowe services and z/OSMF.
 
 The proposed security service will provide REST endpoints:
 
-- for authentication (`/login`) – accepts user ID and password and returns JWT token (includes user ID, domain, expiration)
+- for authentication (`/login`) – accepts a user ID and password and returns JWT token (includes user ID, domain, expiration)
 - to validate the token (`/query`) – accepts token, returns validation result and details about the token
  
-All the Zowe services (zLUX, API Catalog, CLI) are accessing this service via API gateway to login and then they provide the token in each HTTP request. The services use the validation endpoint to validate the token provided in HTTP headers.
+All the Zowe services (zLUX, API Catalog, CLI) are accessing this service via API gateway to log in and then they provide the token in each HTTP request. The services use the validation endpoint to validate the token provided in HTTP headers.
 
 The Zowe services trust the API gateway (they have a certificate of the CA that signed the server certificate in their trust stores and they all know where API gateway is.
 
@@ -33,7 +33,7 @@ The Zowe services trust the API gateway (they have a certificate of the CA that 
 
 - z/OSMF will not trust and know about API Gateway. The API gateway needs to provide a valid LTPA token to it when other services will be accessing z/OSMF via gateway and provide JWT token.
         
-    - The temporary solution is going to use current functionality z/OSMF to authenticate and obtain an LTPA token (using `/zosmf/info` REST endpoint which accepts HTTP Basic authentication – i.e. userid and password and returns an LTPA  token in HTTP response header). The LTPA token will be wrapped in the JWT token. API gateway unwraps it when other services access the z/OSMF and will provide the LTPA token to z/OSMF in a way that z/OSMF expects – i.e. cookie in HTTP request header).
+    - The temporary solution is going to use current functionality z/OSMF to authenticate and obtain an LTPA token (using `/zosmf/info` REST endpoint which accepts HTTP Basic authentication – i.e. user ID and password and returns an LTPA  token in HTTP response header). The LTPA token will be wrapped in the JWT token. API gateway unwraps it when other services access the z/OSMF and will provide the LTPA token to z/OSMF in a way that z/OSMF expects – i.e. cookie in HTTP request header).
 
     - The future z/OSMF will trust its JWT tokens and the API gateway will then by just a proxy to the z/OSMF security service
 
@@ -54,7 +54,7 @@ The implementation of this temporary service will not be a standalone service bu
     - The /login API lets you perform the following tasks:
 
         - Authenticate user credentials
-        - Optionally change user passwords or pass phrases.
+        - Optionally change user passwords or passphrases.
         - Optionally set the "expires after" time for the token.
         - Get the authentication token if the login is successful
   
@@ -109,7 +109,7 @@ The implementation of this temporary service will not be a standalone service bu
 
    - Response Payload:
 
-        - The response payload is a JSON object. It contains information associated with the token.
+        - A response payload is a JSON object. It contains information associated with the token.
 
             | Name | Type | Description |
             |------|------|-------------|
@@ -146,6 +146,14 @@ The implementation of this temporary service will not be a standalone service bu
 
 The format of the JWT is not an API of the temporary solution. The supported API is the REST API. 
 
+## Authentication to regular endpoints
+
+Regular endpoints support following authentication methods:
+
+1. Basic authentication
+2. Authentication with `apimlAuthenticationToken` cookie
+
+
 ## Login Flow
 
 I want to share with you all the things that need to be considered for the login flow in Zowe. I will try to keep just the important aspects and leave some not so important details.
@@ -154,20 +162,20 @@ We have three main personas:
 
 - Alice – user of the Zowe services and applications
 - Fred – security architect/administrator who is responsible for the security at his shop
-- Victor – attacker who is trying to get access to something that he is not allowed to
+- Victor – an attacker who is trying to get access to something that he is not allowed to
  
-Alice does not want to do a login to mainframe applications at all. She has already logged into her computer and she knows that there secure solutions for SSO. But she understands that Fred’s primary goal is to make the assets of their company secure and she accepts the fact that she needs to login to mainframe more frequently.
+Alice does not want to do login to mainframe applications at all. She has already logged into her computer and she knows that there secure solutions for SSO. But she understands that Fred’s primary goal is to make the assets of their company secure and she accepts the fact that she needs to login to mainframe more frequently.
  
 Fred needs to make the data on mainframe secure. He wants to keep Victor away and Alice in.
  
 Victor is an attacker that gained access to the internal network and now he wants to get to the mainframe. He is happy for any information about topology and security that he did not have before.
  
 Technical aspects:
-- In Zowe, we have chosen a token-based security service for authentication. Successful login results in a token that is safely stored in the browser with a fixed expiration time (configurable by Fred, default is 12 hours)
-- The login check (authentication) is done by mainframe security subsystem (SAF). The token validation is done by Zowe security service
+- In Zowe, we have chosen a token-based security service for authentication. Successful login results in a token that is safely stored in the browser with a fixed expiration time (configurable by Fred, the default is 12 hours)
+- The login check (authentication) is done by the mainframe security subsystem (SAF). The token validation is done by Zowe security service
 - The authorization to mainframe resources for the user that is authenticated is done by SAF (Zowe does not bypass SAF)
 - The scope of the token can be one application, one mainframe system, one mainframe security domain (several mainframe systems), multiple mainframe security domains. It depends on what Fred wants and configured
-- Multi-factor authentication (MFA) – some mainframe systems can require second factor (e.g. additional number generated by another device). Token-based security allows that. On z/OS, it implemented in such way that the second factor is appended to the password. So any application that allows entering of long passwords supports MFA without any changes in the UI. In future, we would like to have better user experience and ask user for the second factor in the way how it is done outside of mainframe
+- Multi-factor authentication (MFA) – some mainframe systems can require a second factor (e.g. additional number generated by another device). Token-based security allows that. On z/OS, it implemented in such a way that the second factor is appended to the password. So any application that allows entering of long passwords supports MFA without any changes in the UI. In the future, we would like to have better user experience and ask the user for the second factor in the way how it is done outside of mainframe
  
 Use cases:
  
