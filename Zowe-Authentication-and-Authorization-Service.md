@@ -56,20 +56,23 @@ The implementation of this temporary service will not be a standalone service bu
 
         - Authenticate user credentials
         - Optionally change user passwords or passphrases.
-        - Optionally set the "expires after" time for the token.
+        - Optionally set the "expires after" time for the token
         - Get the authentication token if the login is successful
   
     - Full URL format:
 
             POST https://{gatewayHost}:{port}/api/v1/gateway/auth/login
 
-    - The login request requires a Basic Authorization header, which provides the credentials of the user logging in:
+    - The login request requires a JSON body, which provides an object with the credentials of the user logging in:
 
-            Authorization: Basic ZGFhczE6Ym9vdDe1
+         ```json
+         {
+		    "username": "user",
+			"password": "password"
+         }
+         ```
 
-        Follow the standard rules for constructing a Basic Authentication header. For example, the header is usually a base64-encoded string which encodes the concatenated string:  "user-id-string"  +  ":"  +  "password-or-passphrase-string".   
-
-    - The request body contains a single JSON object that provides three optional parameters:              
+    - The request body can provide two optional parameters:              
         - **(NOT IMPLEMENTED INITIALLY)** `expiresAfter`, which specifies the desired time duration or "life" of the token, and
         - **(NOT IMPLEMENTED INITIALLY)** `newPassword`, which specifies a new password or passphrase for the user         
 
@@ -77,7 +80,7 @@ The implementation of this temporary service will not be a standalone service bu
 
     - **(NOT IMPLEMENTED INITIALLY)** If you specify a newPassword, then the user's password (or passphrase) is changed. This operation authenticates the user with the current credentials, then validates the format of the new password, and if those checks go well, the user's password is changed to the new password.
 
-    - The response is empty body and the token is in a secure HttpOnly cookie named `apimlAuthenticationToken{suffix}`. {suffix} is a suffix that helps to differentiate different instance of APIML. 
+    - The response is empty body and the token is in a secure HttpOnly cookie named `apimlAuthenticationToken{suffix}`. {suffix} is a suffix that helps to differentiate different instances of APIML. 
 
     - Error response:
 
