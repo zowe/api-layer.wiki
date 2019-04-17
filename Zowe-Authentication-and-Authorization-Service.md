@@ -89,7 +89,7 @@ The implementation of this temporary service will not be a standalone service bu
 
             |HTTP Status Code|Error Structure Returned|Possible Causes|
             |----------------|------------------------|---------------|
-            |204 - No content	|Yes	|The login was successful. The token is returned in the response object.
+            |204 - No content	|No	|The login was successful. The token is in a secure HttpOnly cookie.
             |400 - Bad Request	|No|Authorization header is missing, or request body is missing or invalid.
             |401 - Unauthorized	|Yes|Login request failed. WWW-Authenticate header contains the domain for which the login is required|
             |404 - Not Found	|No	|The URL is incorrect.
