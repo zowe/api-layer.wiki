@@ -148,8 +148,8 @@ The implementation of this temporary service will not be a standalone service bu
 
 ## JWT Token Format
 
-The JSON Web Token(JWT) uses RS256 signature algorithm and the secret used to sign the JWT is an assymetric key generated during installation. It can be found in the PKCS12 keystore /keystore/localhost/localhost.keystore.p12 with the alias "jwtsecret". 
-The paired public key, required for reading the secret, is located in the same directory(/keystore/localhost/) named jwtsecret.cer.  
+The JSON Web Token (JWT) uses RS256 signature algorithm and the secret used to sign the JWT is an asymmetric key generated during installation. It can be found in the PKCS12 keystore `$ZOWE_ROOT_DIR/api-mediation/keystore/localhost/localhost.keystore.p12` with the alias `jwtsecret`. 
+The paired public key, required for reading the secret, is located in the same directory (`keystore/localhost/`) named `jwtsecret.cer`.  
 
 ## Authentication to regular endpoints
 
