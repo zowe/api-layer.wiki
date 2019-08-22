@@ -12,7 +12,7 @@ Authentication
 Authentication is a way how an entity - a user or an application (API Client or API Service) can prove that they are what they claim to be.
 
 The APIML is using to authentication methods:
-- user ID and password (and authentication tokes retrieved by using user ID and password) 
+- user ID and password (or authentication tokens issued upon successful verification of provided user ID and password) 
     - requests originate from a user
     - user ID and password are validated by z/OS security manager and then the token is used to access the API service
 - TLS client certificates - for service-only requests
