@@ -2,10 +2,9 @@
 
 **Service** - A service provides one more APIs. A service is identified
 by its service ID (sometimes the term *service name* is used in the same
-meaning). The service ID is selected by the user when the service is
-installed. Services are implemented using one or more service instances
-(service instances are sharing the same service ID and they are same for
-the user). The can be multiple services of the same type.
+meaning). The default service ID is provided by service developer in the service configuration file. The service ID can be replaced by deployment environment specific name by the system administrator when the service is
+installed. Services are deployed using one or more service instances
+(service instances are sharing the same service ID and implementation).
 
 **URI** (**Uniform Resource Identifier)** is a string of characters used
 to identify a resource. Same URI should always go to the same resource
