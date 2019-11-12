@@ -2,8 +2,7 @@
 
 **Service** - A service provides one more APIs. A service is identified
 by its service ID (sometimes the term *service name* is used in the same
-meaning). The default service ID is provided by service developer in the service configuration file. The service ID can be replaced by deployment environment specific name by the system administrator when the service is
-installed. Services are deployed using one or more service instances
+meaning). The default service ID is provided by service developer in the service configuration file. The service ID can be replaced with deployment environment specific name by the system administrator using additional configuration external to the service deployment unit (most often jar or war file). Services are deployed using one or more service instances
 (service instances are sharing the same service ID and implementation).
 
 **URI** (**Uniform Resource Identifier)** is a string of characters used
