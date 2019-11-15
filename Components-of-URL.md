@@ -1,6 +1,6 @@
 ### Base URL
  
-REST APIs have a _baseUrl_ to which the endpoint paths are appended. The base URL is defined by _scheme_, _host_, and _basePath_. 
+REST APIs have a _baseUrl_ to which the endpoint paths are appended. The base URL is defined by _scheme_, _host_, _port_ and _basePath_. 
 
 The `baseUrl` an absolute URL prefix that is different for different instances of the service or when the service is accessed via the API gateway.
 
