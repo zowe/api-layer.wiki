@@ -5,10 +5,10 @@ by its service ID (sometimes the term *service name* is used in the same
 meaning). The default service ID is provided by service developer in the service configuration file. The service ID can be replaced with deployment environment specific name by the system administrator using additional configuration external to the service deployment unit (most often a jar or war file). Services are deployed using one or more service instances, which share the same service ID and implementation.
 
 **URI** (**Uniform Resource Identifier)** is a string of characters used
-to identify a resource. Same URI should always go to the same resource
+to identify a resource. The same URI should always go to the same resource
 without any need to other information (e.g. HTTP headers).
 
-## Basic Routing (Service ID and version-based)
+## APIML Basic Routing (Service ID and version-based)
 
 `https://{gatewayHost}:{port}/api/v{majorVersion}/{serviceId}/{resource}`
 
@@ -23,7 +23,7 @@ Example for z/OSMF (without version):
 
 Basic routing is based on the service ID that is used to identify the
 service. The specific instance is selected by the API gateway. The
-response needs to be same for all instances. This is the type of routing
+response needs to be the same for all instances. This is the type of routing
 that is expected by Eureka and Zuul.
 
 The URI identifies the resource. It does not identify uniquely the
@@ -31,12 +31,12 @@ instance of the same service in the case when there multiple instances
 that are providing the same service (i.e. service is running in HA
 mode). Services of the same product that are providing different
 resources (e.g. SYSVIEW on one system and SYSVIEW in a different
-sysplex) cannot have same service ID (the same URI cannot have two
+sysplex) cannot have the same service ID (the same URI cannot have two
 different meanings). 
 
 In addition to the basic Zuul routing, the Zowe API Gateway adds
 support for versioning where a major version can be specified. The
-gateway routes request only to instance that provide the specified major
+gateway routes request only to an instance that provide the specified major
 version of the API. 
 
 The `/api/` prefix is used for REST APIs. There is also `/ui/`
@@ -48,7 +48,7 @@ Additional routings can be implemented using a Zuul Pre-filter.
 
 ### Implementation Details
 
-The service instances provide the information about routing to the API
+The service instances provide information about routing to the API
 gateway via the Eureka metadata.
 
 Example:
@@ -87,11 +87,11 @@ _resourcePath_ at the service host.
 ## Basic Routing (only service ID-based)
 
 Same as the previous but the version part of the URL is not used. This is useful for services that handle
-their versioning themselves with different granularity. Example of this is z/OSMF.
+their versioning themselves with different granularity. An example of this is z/OSMF.
 
 ## PROPOSAL - Bare Zuul Service Routing
 
-**(works in Zuul by default but we should disable it)**
+**(default behavior of Zuul by default but it is overridden in API gateway that uses the APIML basic routing defined above)**
 
 `https://{gatewayHost}:{port}/{serviceId}/{resource}`
 
