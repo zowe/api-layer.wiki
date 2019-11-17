@@ -1,6 +1,6 @@
 ## Definitions
 
-**Service** - A service provides one more APIs. A service is identified
+**Service** - A service provides one or more APIs. A service is identified
 by its service ID (sometimes the term *service name* is used in the same
 meaning). The default service ID is provided by service developer in the service configuration file. The service ID can be replaced with deployment environment specific name by the system administrator using additional configuration external to the service deployment unit (most often a jar or war file). Services are deployed using one or more service instances, which share the same service ID and implementation.
 
@@ -75,7 +75,7 @@ exposes:
     - `https://gateway/api/v1/helloworldservice` will be routed to
     `https://hwServiceHost:port/helloworld/v1`
 -   API major version 2
-    - `https://gateway/api/v1/helloworldservice` will be routed
+    - `https://gateway/api/v2/helloworldservice` will be routed
     to `https://hwServiceHost:port/helloworld/v2`
 
 The _gateway-url_ is matched against the prefix of the URL path used at
