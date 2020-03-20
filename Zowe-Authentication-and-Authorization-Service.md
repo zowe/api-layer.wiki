@@ -148,8 +148,8 @@ The implementation of this temporary service will not be a standalone service bu
 
 ## JWT Token Format
 
-The JSON Web Token (JWT) uses RS256 signature algorithm and the secret used to sign the JWT is an asymmetric key generated during installation. It can be found in the PKCS12 keystore `$ZOWE_ROOT_DIR/api-mediation/keystore/localhost/localhost.keystore.p12` with the alias `jwtsecret`. 
-The public key for validation of the JWT signature is located in the same directory (`keystore/localhost/`) in the file named `jwtsecret.cer`.  
+The JSON Web Token (JWT) uses the RS256 signature algorithm and the secret used to sign the JWT is an asymmetric key generated during installation. It can be found in the PKCS12 keystore `${KEYSTORE_DIRECTORY}/localhost/localhost.keystore.p12` with the alias `jwtsecret`. 
+The public key for validation of the JWT signature is located in the same directory (`${KEYSTORE_DIRECTORY}/localhost/`) in the file named `localhost.keystore.jwtsecret.pem`.  
 
 Example of the decoded JWT:
 
@@ -169,7 +169,7 @@ The `sub` is the user ID and `dom` is the SAFRealm value of the z/OSMF. The z/OS
 
 ## Authentication to regular endpoints
 
-Regular endpoints support following authentication methods:
+Regular endpoints support the following authentication methods:
 
 1. Basic authentication
 2. Authentication with `apimlAuthenticationToken` cookie
