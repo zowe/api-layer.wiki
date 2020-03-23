@@ -24,4 +24,4 @@ We are tracking 3 types of issues:
  - ![question](https://img.shields.io/badge/-question-d876e3.svg) - questions are adressed by API Mediation layer team as capacity allows.
  - ![bug](https://img.shields.io/badge/-bug-d73a4a.svg) - bugs are validated, severity and criticality is evaluated by API Mediation layer team on weekly basis. High impact bugs are picked up ad-hoc. Contributors are welcome to pick bugs as well.
 
- We aim to have healthy issue log. Stale issues without response after 2 prompts from the team will be closed.
+ We aim to have healthy issue log. Stale issues without response will be closed. Thank you for your understanding.
