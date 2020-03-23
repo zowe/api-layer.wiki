@@ -14,8 +14,14 @@ We are tracking 3 types of issues:
 
   Additional labels like ![backlog](https://img.shields.io/badge/-backlog-bf9e33.svg) ![in progress](https://img.shields.io/badge/-in_progress-c7db46.svg) can be used.
 
+  Issue is worked on by API Mediation layer engineer and issue opener/owner.
+
+  Issue is resolved and closed.
+
 ## Issue handling
 
- - ![enhancement](https://img.shields.io/badge/-enhancement-a2eeef.svg) - enhancements are evaluated and either picked up by Contributors or API Mediation layer team.
+ - ![enhancement](https://img.shields.io/badge/-enhancement-a2eeef.svg) - enhancements are evaluated and either picked up by and worked on byContributors or planned and worked on by API Mediation layer team.
  - ![question](https://img.shields.io/badge/-question-d876e3.svg) - questions are adressed by API Mediation layer team as capacity allows.
- - ![bug](https://img.shields.io/badge/-bug-d73a4a.svg) - bugs are validated, severity and criticality is evaluated by API Mediation layer team on weekly basis. Contributors are welcome to pick bugs as well.
+ - ![bug](https://img.shields.io/badge/-bug-d73a4a.svg) - bugs are validated, severity and criticality is evaluated by API Mediation layer team on weekly basis. High impact bugs are picked up ad-hoc. Contributors are welcome to pick bugs as well.
+
+ We aim to have healthy issue log. Stale issues without response after 2 prompts from the team will be closed.
