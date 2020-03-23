@@ -1,6 +1,6 @@
 # API Mediation Layer Wiki
 
-- [Zowe User Guide - API Mediation Layer](https://github.com/zowe/docs-site/blob/master/docs/user-guide/overview.md#api-mediation-layer)
+- [Zowe User Guide - API Mediation Layer](https://docs.zowe.org/stable/extend/extend-apiml/onboard-overview.html)
 
 ## Development Information
 
