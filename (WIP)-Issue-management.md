@@ -7,9 +7,9 @@ We are tracking 3 types of issues:
 
 Issue lifecycle
 
-  All issues are open with ![new](https://img.shields.io/badge/-new-ffdd56.svg)
-
-  All issues are open with ![new](https://img.shields.io/badge/-new-ffdd56.svg). This badge will be removed when being investigated by engineer.
+  All issues are open with ![new](https://img.shields.io/badge/-new-ffdd56.svg).
 
   Engineer assigns himself/herself to the issue, removes the ![new](https://img.shields.io/badge/-new-ffdd56.svg) and analyzes the issue.
-  Issue can get recategorized to reflect it's nature.
+  Issue can get recategorized during it's lifecycle.
+
+  Additional labels like ![backlog](https://img.shields.io/badge/-backlog-bf9e33.svg) ![in progress](https://img.shields.io/badge/-in-progress-c7db46.svg) can be used.
