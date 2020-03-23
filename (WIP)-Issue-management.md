@@ -16,6 +16,6 @@ We are tracking 3 types of issues:
 
 ## Issue handling
 
- -![enhancement](https://img.shields.io/badge/-enhancement-a2eeef.svg) - enhancements are evaluated and either picked up by Contributors or API Mediation layer team.
+ - ![enhancement](https://img.shields.io/badge/-enhancement-a2eeef.svg) - enhancements are evaluated and either picked up by Contributors or API Mediation layer team.
  - ![question](https://img.shields.io/badge/-question-d876e3.svg) - questions are adressed by API Mediation layer team as capacity allows.
  - ![bug](https://img.shields.io/badge/-bug-d73a4a.svg) - bugs are validated, severity and criticality is evaluated by API Mediation layer team on weekly basis. Contributors are welcome to pick bugs as well.
