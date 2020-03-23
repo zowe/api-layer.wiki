@@ -5,7 +5,7 @@ We are tracking 3 types of issues:
  - ![question](https://img.shields.io/badge/-question-d876e3.svg) - not sure about something or want to clarify
  - ![bug](https://img.shields.io/badge/-bug-d73a4a.svg) - something is not working
 
-Issue lifecycle
+## Issue lifecycle
 
   All issues are open with ![new](https://img.shields.io/badge/-new-ffdd56.svg) label.
 
@@ -14,4 +14,7 @@ Issue lifecycle
 
   Additional labels like ![backlog](https://img.shields.io/badge/-backlog-bf9e33.svg) ![in progress](https://img.shields.io/badge/-in-progress-c7db46.svg) can be used.
 
-  
+## Issue handling
+
+ - enhancement - enhancements are evaluated and either picked up by Contributors or API Mediation layer team. 
+ - bug - bugs are validated, severity and criticality is evaluated by API Mediation layer team on weekly basis. Contributors are welcome to pick bugs as well.
