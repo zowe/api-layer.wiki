@@ -2,6 +2,8 @@
 
 - [Zowe User Guide - API Mediation Layer](https://docs.zowe.org/stable/extend/extend-apiml/onboard-overview.html)
 
+_[Zowe Docs](https://docs.zowe.org/stable/extend/extend-apiml/onboard-overview.html) is the preferred source of information. The below text is outdated and not maitained._
+
 ## Development Information
 
 - [API Mediation Layer](API-Mediation-Layer) - overview of the APIML architecture
