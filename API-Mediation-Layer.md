@@ -1,3 +1,5 @@
+_[Zowe Docs](https://docs.zowe.org/stable/extend/extend-apiml/onboard-overview.html) is the preferred source of information. The below text is outdated and not maitained._
+
 # API Mediation Layer
 
 The APIML platform architecture is an expression of the mediated microservices architecture pattern.
