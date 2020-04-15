@@ -1,3 +1,5 @@
+_[Zowe Docs](https://docs.zowe.org/stable/extend/extend-apiml/onboard-overview.html) is the preferred source of information. The below text is outdated and not maitained._
+
 # Externalizing Java Code Configuration in APIML
 
 Java applications that are using Spring Boot have configuration their configuration in the `application.yml` and/or `bootstrap.yml` files. These files are packaged in the JAR file so the user cannot change them.
