@@ -1,3 +1,5 @@
+_[Zowe Docs](https://docs.zowe.org/stable/extend/extend-apiml/onboard-overview.html) is the preferred source of information. The below text is outdated and not maitained._
+
 ## Definitions
 
 **Service** - A service provides one or more APIs. A service is identified
