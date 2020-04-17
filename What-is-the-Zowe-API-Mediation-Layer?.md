@@ -1,4 +1,4 @@
-# API Mediation Layer Wiki
+# API Mediation Layer
 
 The API Mediation Layer provides a gateway that acts as a reverse proxy for z/OS services, together with a catalog of REST APIs and a dynamic discovery capability. Base Zowe provides core services for working with MVS Data Sets, JES, as well as working with z/OSMF REST APIs. The API Mediation Layer also provides a framework for Single Sign On (SSO).
 
