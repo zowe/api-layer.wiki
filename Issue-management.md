@@ -23,8 +23,8 @@ When the Squad Lead is assigned an issue, the Squad decide whether this is an is
 
   When the Squad starts work on an issue the ![in progress](https://img.shields.io/badge/-in_progress-c7db46.svg) label will be added. 
 
-  When the Squad resolves the issue it is closed. 
+  When the Squad resolves the issue, it is closed. This is true if the originator was part of the Pull Request reviews. If this isn't the case the squad will let the originator know that the issue was resolved. 
 
 ## Issue handling
 
-The API ML Squad aim to have healthy issue log. Very old issues without response will be closed. Thank you for your understanding.
+The API ML Squad aim to have healthy issue log. Very old issues without response will be closed. By very old we mean issues where the squad asks the originator for any input and within a week we get no response. Thank you for your understanding.
