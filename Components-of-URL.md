@@ -1,5 +1,7 @@
 # Components of URL
 
+This page provides definitions and a diagram to make sure everyone was speaking the same terms. These terms are often overloaded. This page tries to follow the terms used in Swagger documentation.
+
 ## Definitions
 
 REST APIs have a _baseUrl_ to which the endpoint paths are appended. The base URL is defined by _scheme_, _host_, _port_ and _basePath_.
