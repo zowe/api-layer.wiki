@@ -1,0 +1,1 @@
+Content has been migrated to [Zowe API Mediation Layer Security](https://docs.zowe.org/stable/extend/extend-apiml/api-mediation-security.html)
