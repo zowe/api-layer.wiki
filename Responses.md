@@ -341,25 +341,6 @@ Add a targeted runtime test exercising Modulith error paths. If a defect is foun
 
 **Effort estimate:** Small investigation (1 day); medium fix if a defect is found.
 
-## Summary related to the issues 
-
-| Issue | Title (short) | Status |
-|-------|--------------|--------|
-| [#3007](https://github.com/zowe/api-layer/issues/3007) | Fix 401 responses (ZWEAG103 expired token) | LIKELY FIXED |
-| [#3097](https://github.com/zowe/api-layer/issues/3097) | ZWEAT415E leaks raw SAF error string | **STILL OPEN** |
-| [#3226](https://github.com/zowe/api-layer/issues/3226) | ZWEAG121E returned on x509 revoked user | NEEDS RUNTIME TEST |
-| [#3841](https://github.com/zowe/api-layer/issues/3841) | ZWEAO404/405/415 missing reason/action | **STILL OPEN** |
-| [#3901](https://github.com/zowe/api-layer/issues/3901) | ZWEAS123E / log-only codes still live | LIKELY FIXED |
-| [#3944](https://github.com/zowe/api-layer/issues/3944) | NPE → 500 on zosmf + client-cert token | NEEDS RUNTIME TEST |
-| [#3950](https://github.com/zowe/api-layer/issues/3950) | SAF errno 8/16/28 return HTTP 400 | NEEDS RUNTIME TEST |
-| [#4083](https://github.com/zowe/api-layer/issues/4083) | ZWEAG120E instead of ZWEAT412E (expired pwd) | NEEDS RUNTIME TEST |
-| [#4111](https://github.com/zowe/api-layer/issues/4111) | POST /gateway/api/v1/services wrong message | LIKELY FIXED |
-| [#4163](https://github.com/zowe/api-layer/issues/4163) | ZWEAG121E misleading and undocumented | **STILL OPEN** |
-| [#4340](https://github.com/zowe/api-layer/issues/4340) | Classloader + AT-TLS → ZWEAO404E + ZWEAM511E | NEEDS RUNTIME TEST |
-| [#4350](https://github.com/zowe/api-layer/issues/4350) | Static onboarding serviceId → ZWEAO404E | NEEDS RUNTIME TEST |
-| [#4444](https://github.com/zowe/api-layer/issues/4444) | /auth/ticket rejects OIDC token → ZWEAO402E | **STILL OPEN** |
-| [#4618](https://github.com/zowe/api-layer/issues/4618) | Expired APIML token returns HTTP 400 | LIKELY FIXED |
-
 ## Recommended Policy Statement (for issue #3243)
 
 Issue #3243, open since December 2023, asks the team to agree on a written policy for what information is returned on failed authentication. The security findings above make the answer concrete. The following policy is proposed for adoption:
@@ -371,6 +352,83 @@ Issue #3243, open since December 2023, asks the team to agree on a written polic
 > Configuration errors, infrastructure errors, and mapping failures that originate server-side return 500 or 503 with a generic message. Raw error detail, internal service URLs, and upstream response bodies are written to the server log only and never included in the API response.
 
 This aligns with OWASP Authentication Cheat Sheet guidance on preventing username enumeration.
+
+---
+
+## State of Existing Repository Issues
+
+A static code inspection and runtime validation against branch `v3.x.x` (stack on localhost, apiml v3.5.19-SNAPSHOT) was performed across all open issues that reference specific error codes or incorrect HTTP status codes. Results are grouped below.
+
+---
+
+### Ready to close — already fixed in the current codebase
+
+These issues are resolved. No further engineering work is needed; they should be closed to keep the backlog accurate.
+
+| Issue | Title | Evidence |
+|---|---|---|
+| [#3007](https://github.com/zowe/api-layer/issues/3007) | Fix 401 responses — expired token (ZWEAG103) | Runtime-confirmed: expired and invalid tokens return HTTP 401 with `ZWEAO402E`. No 400 path exists for token expiry in current handlers. |
+| [#4111](https://github.com/zowe/api-layer/issues/4111) | POST `/gateway/api/v1/services` returns wrong message | Runtime-confirmed: `POST` to that endpoint returns HTTP 405 `ZWEAO405E` — correct code and status. |
+| [#4618](https://github.com/zowe/api-layer/issues/4618) | Expired APIML token returns HTTP 400 | Runtime-confirmed: expired tokens return HTTP 401 `ZWEAO402E`. The only 400 handler (`handleTokenFormatException`) fires on a distinct exception type unrelated to expiry. |
+| [#3901](https://github.com/zowe/api-layer/issues/3901) | ZWEAS123E / log-only codes still live | All five referenced codes (`ZWEAS123E`, `ZWEAM100E`, `ZWEAC705W`, `ZWEAC708E`, `ZWECS155W`) are still defined and actively used. The log output described in the issue is expected behaviour; no defect remains. |
+
+---
+
+### Confirmed open — fix locations identified, actionable without z/OS
+
+These issues are verified open by static analysis and in some cases by runtime testing on the local stack. The exact lines to change are known.
+
+| Issue | Title | Status | Fix location |
+|---|---|---|---|
+| [#3097](https://github.com/zowe/api-layer/issues/3097) | ZWEAT415E leaks "user does not exist" to caller | **Still open** | `security-common-log-messages.yml` — remove/sanitise `%s` in ZWEAT415 (and related platform errno messages); OR `AuthExceptionHandler.java` line 168 — pass a sanitised string instead of `ex.getMessage()`. This is the core of Problem S1 in this document. |
+| [#3841](https://github.com/zowe/api-layer/issues/3841) | ZWEAO404 / ZWEAO405 / ZWEAO415 missing `reason` and `action` | **Confirmed open** (runtime) | `apiml-common/src/main/resources/common-log-messages.yml` lines 62–74 — add `reason` and `action` to all three entries. This is Problem Q2 in this document. |
+| [#4163](https://github.com/zowe/api-layer/issues/4163) | ZWEAG121E misleading ("missing" when header is present but malformed) and undocumented | **Confirmed open** (runtime) | (1) `zaas-log-messages.yml` line 162 — update message text to accurately describe both missing and malformed scenarios. (2) Add ZWEAG121E to the error-messages reference page in `docs-site/docs/`. |
+| [#4444](https://github.com/zowe/api-layer/issues/4444) | `/auth/ticket` rejects OIDC tokens, returns ZWEAO402E | **Still open** | `zaas-service/.../security/query/QueryFilter.java` — add OIDC token type detection and a separate auth path, or return a more descriptive error code when an OIDC token is rejected at the ticket endpoint. |
+
+---
+
+### Requires z/OS or a specific runtime environment to verify
+
+These issues cannot be reproduced on a local stack without mainframe connectivity (live SAF, z/OSMF, AT-TLS, or a client certificate infrastructure). The likely fix locations are identified where static analysis allowed it.
+
+| Issue | Title | Likely fix location |
+|---|---|---|
+| [#3226](https://github.com/zowe/api-layer/issues/3226) | Revoked x.509 user returns ZWEAG121E with HTTP 400 instead of a generic 401 | `X509AuthenticationProvider.java` — throw a specific exception (not return null) when username mapping fails for a revoked cert; route to generic 401 handler. Relates to Problem S3. |
+| [#3944](https://github.com/zowe/api-layer/issues/3944) | NPE produces HTTP 500 when generating z/OSMF token with client certificate auth | `TokenCreationService.getZosmfJwtToken()` line 82 — null check on `ar.getTokens().get(JWT)` before use. |
+| [#3950](https://github.com/zowe/api-layer/issues/3950) | SAF errors 8/16/28 incorrectly return HTTP 400 | `PlatformPwdErrno.java` — adjust `responseCode` for affected errno entries if confirmed wrong. Relates to Problem S3. |
+| [#4083](https://github.com/zowe/api-layer/issues/4083) | Login with expired password via z/OSMF provider returns ZWEAG120E instead of ZWEAT412E | `ZosmfAuthenticationProvider.java` — detect and translate the z/OSMF expired-password signal before rethrowing as `BadCredentialsException`. Relates to Problem S4. |
+| [#4340](https://github.com/zowe/api-layer/issues/4340) | Gateway classloader extensions with AT-TLS return ZWEAO404E + ZWEAM511E | Likely a TLS reachability issue, not a code defect. Requires AT-TLS environment to diagnose. |
+| [#4350](https://github.com/zowe/api-layer/issues/4350) | Static API onboarding with malformed serviceId returns ZWEAO404E | `ServiceDefinitionProcessor.java` — add explicit serviceId validation or deduplication. Requires running Discovery Service with a malformed static definition to confirm. |
+
+---
+
+### Issue-to-problem cross-reference
+
+The table below maps open issues to the problem numbers in this document, to make sprint planning concrete.
+
+| Problem | Issues already tracking it |
+|---|---|
+| S1 — User enumeration via credential errors | #3097 (Still open), #3226 (Needs z/OS), #3007 (Fixed — close) |
+| S2 — Internal details in API responses | #3007 (partially), no dedicated issue — **new work** |
+| S3 — Wrong status codes on security errors | #3950 (Needs z/OS), #3226 (Needs z/OS), #4176 (open), #4618 (Fixed — close) |
+| S4 — Expired password not signalled via z/OSMF | #4083 (Needs z/OS) |
+| Q1 — Caching wrong error format | No dedicated issue — **new work** |
+| Q2 — Missing reason/action in common errors | #3841 (Confirmed open — fix location known) |
+| Q3 — Log correlation UUID not implemented | No dedicated issue — **new work** |
+| Q4 — 8 duplicate error code numbers | No dedicated issue — **new work** |
+| Q5 — 9 of 11 z/OS errno paths untested | No dedicated issue — **new work** |
+| Q6 — Discovery fallback format | No dedicated issue — **new work** |
+| Q7 — No contract test for error shape | No dedicated issue — **new work** |
+| Q8 — Caching missing message bundle | No dedicated issue — **new work** |
+| Q9 — Modulith handler/stack mismatch | No dedicated issue — **new work** |
+
+**Four issues are ready to be closed immediately:** #3007, #4111, #4618, #3901.
+
+**Four issues are actionable without z/OS** and map directly to Problems S1, Q2, and the ZWEAG121E message accuracy gap: #3097, #3841, #4163, #4444.
+
+**Six issues are blocked on z/OS or a specific runtime environment** and should remain open until a test environment is available.
+
+---
 
 ---
 
