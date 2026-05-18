@@ -430,8 +430,6 @@ The table below maps open issues to the problem numbers in this document, to mak
 
 ---
 
----
-
 ## Out of Scope
 
 The following are noted as design-level considerations requiring broader architectural discussion:
@@ -439,3 +437,5 @@ The following are noted as design-level considerations requiring broader archite
 - **Unifying the servlet and reactive exception handler stacks** — currently maintained in parallel, creating risk of divergence when new exception types are added.
 - **Standardising message key resolution** — currently three different code paths resolve a message key (direct string, enum lookup, platform errno lookup). A single canonical approach would improve consistency.
 - **Adopting a self-describing exception base class** — `StorageException` demonstrates a clean pattern where the exception carries its own message key and HTTP status. Extending this to all APIML exceptions would simplify handler code significantly.
+
+Claude Code and Mistral Vibe were used for the analysis. 
