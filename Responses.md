@@ -341,41 +341,24 @@ Add a targeted runtime test exercising Modulith error paths. If a defect is foun
 
 **Effort estimate:** Small investigation (1 day); medium fix if a defect is found.
 
----
+## Summary related to the issues 
 
-## Prioritisation Recommendation
-
-### Immediate — address in current or next sprint
-
-| # | Problem | Rationale |
-|---|---|---|
-| **S1** | User enumeration via credential error messages | Active security vulnerability; YAML-only fix; low risk to deliver |
-| **S2** | Internal details in error responses | Active information disclosure; each message is an isolated fix |
-| **S3** | Wrong HTTP status codes on security errors | Misleads callers and monitoring systems; straightforward handler changes |
-| **Q2** | Missing reason/action on common error messages | YAML-only; high visibility improvement for all users; already tracked in #3841 |
-| **Q1** | Caching Service wrong error format | Affects all clients of Caching; small self-contained fix |
-
-S1, S2, and Q2 can be combined into a single PR — they are all YAML bundle changes and can be reviewed together.
-
-### Next sprint
-
-| # | Problem | Rationale |
-|---|---|---|
-| **S4** | Expired password not signalled via z/OSMF | Correct UX for a common real-world scenario; requires code change in provider |
-| **Q5** | 9 of 11 z/OS errno paths untested | Low-effort tests closing a gap on the highest-stakes integration paths |
-| **Q4** | 8 duplicate error codes | Medium effort; prevents silent message shadowing as codebase evolves |
-| **Q7** | No contract test for error shape | Protects against accidental breaking changes to the error response contract |
-
-### Backlog
-
-| # | Problem | Rationale |
-|---|---|---|
-| **Q3** | Log correlation UUID not implemented | High value for support but requires design decision on log format |
-| **Q6** | Discovery fallback format | Low probability failure mode |
-| **Q8** | Caching missing message bundle | Configuration-only, near-zero risk today |
-| **Q9** | Modulith handler/stack mismatch | Needs investigation before scope can be confirmed |
-
----
+| Issue | Title (short) | Status |
+|-------|--------------|--------|
+| [#3007](https://github.com/zowe/api-layer/issues/3007) | Fix 401 responses (ZWEAG103 expired token) | LIKELY FIXED |
+| [#3097](https://github.com/zowe/api-layer/issues/3097) | ZWEAT415E leaks raw SAF error string | **STILL OPEN** |
+| [#3226](https://github.com/zowe/api-layer/issues/3226) | ZWEAG121E returned on x509 revoked user | NEEDS RUNTIME TEST |
+| [#3841](https://github.com/zowe/api-layer/issues/3841) | ZWEAO404/405/415 missing reason/action | **STILL OPEN** |
+| [#3901](https://github.com/zowe/api-layer/issues/3901) | ZWEAS123E / log-only codes still live | LIKELY FIXED |
+| [#3944](https://github.com/zowe/api-layer/issues/3944) | NPE → 500 on zosmf + client-cert token | NEEDS RUNTIME TEST |
+| [#3950](https://github.com/zowe/api-layer/issues/3950) | SAF errno 8/16/28 return HTTP 400 | NEEDS RUNTIME TEST |
+| [#4083](https://github.com/zowe/api-layer/issues/4083) | ZWEAG120E instead of ZWEAT412E (expired pwd) | NEEDS RUNTIME TEST |
+| [#4111](https://github.com/zowe/api-layer/issues/4111) | POST /gateway/api/v1/services wrong message | LIKELY FIXED |
+| [#4163](https://github.com/zowe/api-layer/issues/4163) | ZWEAG121E misleading and undocumented | **STILL OPEN** |
+| [#4340](https://github.com/zowe/api-layer/issues/4340) | Classloader + AT-TLS → ZWEAO404E + ZWEAM511E | NEEDS RUNTIME TEST |
+| [#4350](https://github.com/zowe/api-layer/issues/4350) | Static onboarding serviceId → ZWEAO404E | NEEDS RUNTIME TEST |
+| [#4444](https://github.com/zowe/api-layer/issues/4444) | /auth/ticket rejects OIDC token → ZWEAO402E | **STILL OPEN** |
+| [#4618](https://github.com/zowe/api-layer/issues/4618) | Expired APIML token returns HTTP 400 | LIKELY FIXED |
 
 ## Recommended Policy Statement (for issue #3243)
 
